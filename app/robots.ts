@@ -12,6 +12,9 @@ const AI_CRAWLERS = [
   'Yeti',
 ];
 
+// llms.txt는 `/`에 이미 포함되지만 AI 크롤러용 요약임을 드러내려 명시한다.
+const ALLOW = ['/', '/llms.txt'];
+
 const DISALLOW = ['/contact/thanks', '/api/', '/admin'];
 
 export default function robots(): MetadataRoute.Robots {
@@ -22,8 +25,8 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: DISALLOW },
-      { userAgent: AI_CRAWLERS, allow: '/', disallow: DISALLOW },
+      { userAgent: '*', allow: ALLOW, disallow: DISALLOW },
+      { userAgent: AI_CRAWLERS, allow: ALLOW, disallow: DISALLOW },
     ],
     sitemap: absoluteUrl('/sitemap.xml'),
   };

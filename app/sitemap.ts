@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/insights', latest(insights.map((item) => item.updatedAt))),
     ...insights.map((item) => entry(`/insights/${item.slug}`, item.updatedAt)),
     entry('/faq', latest(faqs.map((item) => item.updatedAt))),
+    entry('/llms.txt', latest(allDates)),
     entry('/partners'),
     entry('/contact'),
     entry('/careers'),

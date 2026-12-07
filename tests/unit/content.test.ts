@@ -86,4 +86,20 @@ describe('콘텐츠', () => {
     }
     expect(text).not.toContain('## 성공사례');
   });
+
+  it('llms.txt에 모든 FAQ와 회사 정보가 들어간다', () => {
+    const faqs = getFaqs();
+    const text = buildLlmsTxt({
+      services: getServices(),
+      cases: [],
+      insights: [],
+      faqs,
+      url: (path = '/') => new URL(path, 'https://example.test').toString(),
+    });
+    for (const faq of faqs) {
+      expect(text).toContain(faq.question.replace(/\s+/g, ' ').trim());
+    }
+    expect(text).toContain('## 회사 정보');
+    expect(text).not.toContain('## 인사이트');
+  });
 });
